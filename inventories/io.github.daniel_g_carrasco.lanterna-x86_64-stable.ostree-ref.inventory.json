@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
   "artifact": "io.github.daniel_g_carrasco.lanterna-x86_64-stable.ostree-ref",
-  "sha256": "fd61abf65cc758834c41c5ca0b2f50873606ee5eefbe3bf9e008bd07be74b303",
-  "revision": "c2140a630343473d7a11e2f2be22def6cb9d9c94",
+  "sha256": "f9770bd2630395b8a485e9cdb617d4fb2f5e4fc77d68712db94f6aa9d1536c3d",
+  "revision": "761c183f34872ba1f5354162fd4df48953de4111",
   "platform": "flatpak",
   "components": [
     {
       "ecosystem": "Flatpak",
       "name": "org.gnome.Platform/x86_64/50",
-      "version": "47406407f781b156c267b67c78a80a60715c0ff34ab2c051029c61d65fe86c11"
+      "version": "c82961acd1b26075a73bb98ccffcbee2f6d7ce52bbd0888bdf616b0b073e06a0"
     }
   ],
-  "ostree_commit": "07f2ed7e2a0b0f027de6c80cf412c51b637637bf0b6efbe532292e0ad988447f"
+  "ostree_commit": "dc8fab7c4e4dc37968cd23b4774cdb75169a307832acb52cc8c7ee9cf05dae93"
 }
