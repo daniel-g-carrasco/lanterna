@@ -6,6 +6,15 @@ are `0.x`, development releases, published as Flatpak updates from the app's
 own repository and as Windows installers. The same notes, shorter, are in
 the app's metainfo, which software centres show.
 
+## [0.3.2] - 2026-12-29
+
+### Fixed
+- Screen sharing works on systems where OpenH264 is the only H.264 encoder.
+- The TV port number is easier to read and lines up with the other settings.
+
+### Added
+- The signed Flatpak inventory now identifies the release tag.
+
 ## [0.3.1] - 2026-11-27
 
 ### Fixed
@@ -65,6 +74,7 @@ The first public version.
   preferences, the translations, the installer for Windows and the Flatpak
   for Linux every app of this author has.
 
+[0.3.2]: https://github.com/daniel-g-carrasco/lanterna/releases/tag/v0.3.2
 [0.3.1]: https://github.com/daniel-g-carrasco/lanterna/releases/tag/v0.3.1
 [0.3.0]: https://github.com/daniel-g-carrasco/lanterna/releases/tag/v0.3.0
 [0.2.0]: https://github.com/daniel-g-carrasco/lanterna/releases/tag/v0.2.0

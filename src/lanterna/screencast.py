@@ -314,7 +314,11 @@ def has_gpu_chain() -> bool:
 def describe(source: str, width: int, height: int, sound: str, gpu: bool) -> str:
     """The pipeline, ending in an appsink named "out". `sound` is the
     PulseAudio device to capture: "" for no sound."""
-    tail = "h264parse config-interval=-1 ! video/x-h264,profile=high ! mux.video_0"
+    encoder = None if gpu else transcode.h264_encoder()
+    # OpenH264 takes planar I420 and produces constrained baseline on this path.
+    openh264 = encoder is not None and encoder[0] == "openh264enc"
+    profile = "constrained-baseline" if openh264 else "high"
+    tail = f"h264parse config-interval=-1 ! video/x-h264,profile={profile} ! mux.video_0"
     if gpu:
         memory = f"video/x-raw(memory:VAMemory),format=NV12,width={width},height={height}"
         picture = (f"vacompositor name=mix latency=0 ! {memory},framerate={FPS}/1 ! "
@@ -323,11 +327,11 @@ def describe(source: str, width: int, height: int, sound: str, gpu: bool) -> str
                    f"video/x-raw,width={width},height={height},framerate={FPS}/1 ! vapostproc ! mix.sink_0 "
                    f"{source} ! vapostproc name=shape ! video/x-raw(memory:VAMemory),format=NV12 ! mix.sink_1")
     else:
-        encoder = transcode.h264_encoder()
         if encoder is None:
             raise ScreenError(_("No H.264 encoder is installed"))
+        pixel_format = "I420" if openh264 else "NV12"
         picture = (f"{source} ! videoconvert ! videoscale add-borders=true ! videorate ! "
-                   f"video/x-raw,format=NV12,width={width},height={height},framerate={FPS}/1 ! "
+                   f"video/x-raw,format={pixel_format},width={width},height={height},framerate={FPS}/1 ! "
                    f"{encoder[0]} {encoder[1]} ! {tail}")
     out = f"matroskamux name=mux streamable=true ! appsink name=out sync=false max-buffers=200 {picture}"
     if not sound:

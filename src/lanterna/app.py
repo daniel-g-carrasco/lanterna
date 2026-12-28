@@ -19,6 +19,7 @@ gi.require_version("Gdk", "4.0")
 from gi.repository import Adw, Gdk, Gio, GLib, Gtk  # noqa: E402
 
 from . import APP_ID, APP_NAME, ENV_PREFIX, WINDOWS, __version__, config, i18n  # noqa: E402
+from .input_style import load_input_style  # noqa: E402
 from .i18n import _  # noqa: E402
 from .log import complain  # noqa: E402
 from .paths import Paths, in_flatpak  # noqa: E402
@@ -120,6 +121,7 @@ class App(Adw.Application):
 
     def do_startup(self):
         Adw.Application.do_startup(self)
+        load_input_style(Gdk.Display.get_default())
         self.cfg = config.load(self.paths.config_file)
         if self.cfg.language:
             i18n.setup(self.cfg.language)       # the preference over the desktop's language

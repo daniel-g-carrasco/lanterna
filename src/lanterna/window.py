@@ -24,6 +24,7 @@ from gi.repository import Adw, Gdk, Gio, GLib, Gtk  # noqa: E402
 
 from . import APP_ID, APP_NAME, WEBSITE, WINDOWS, __version__, devices, diagnostics, keepawake  # noqa: E402
 from . import localsound, playlist, screencast  # noqa: E402
+from .input_style import align_number  # noqa: E402
 from .i18n import _  # noqa: E402
 from .log import complain  # noqa: E402
 from .session import Cancelled, Session, SessionError, State, clock  # noqa: E402
@@ -708,7 +709,7 @@ class PreferencesDialog(Adw.PreferencesDialog):
                                          "from this computer on this port only. Off, a free port is picked each time."),
                               active=cfg.fixed_port)
         group.add(fixed)
-        port = Adw.SpinRow.new_with_range(1024, 65535, 1)
+        port = align_number(Adw.SpinRow.new_with_range(1024, 65535, 1))
         port.set_title(_("Port"))
         port.set_value(cfg.server_port)
         port.set_sensitive(cfg.fixed_port)

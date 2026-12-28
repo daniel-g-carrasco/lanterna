@@ -149,6 +149,13 @@ class StreamTest(unittest.TestCase):
         data = self.run_chain(screencast.describe(self.TEST_SOURCE, 640, 360, "", gpu=False))
         self.assertEqual(data[:4], b"\x1a\x45\xdf\xa3")     # the EBML header
 
+    def test_openh264_also_streams_when_it_is_the_only_encoder(self):
+        gst_or_skip("videotestsrc", "matroskamux", "openh264enc", "h264parse", "appsink")
+        encoder = next(choice for choice in transcode.h264_encoders() if choice[0] == "openh264enc")
+        with mock.patch.object(transcode, "h264_encoder", return_value=encoder):
+            data = self.run_chain(screencast.describe(self.TEST_SOURCE, 640, 360, "", gpu=False))
+        self.assertEqual(data[:4], b"\x1a\x45\xdf\xa3")
+
     def test_the_compositor_is_told_where_the_picture_goes(self):
         gst_or_skip("vacompositor", "vapostproc", "vah264enc", "videotestsrc", "matroskamux")
         source = "videotestsrc is-live=true ! video/x-raw,format=I420,width=800,height=800,framerate=30/1"
